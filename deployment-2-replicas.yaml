@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-cia-deployment
+  labels:
+    app  : my-k8s-application
+    env  : prod
+    owner: MIAsk
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app : cia
+  template:
+    metadata:
+      labels:
+        app : cia
+    spec:
+      containers:
+        - name : cia-web
+          image: adv4000/k8sphp:version2
+          ports:
+            - containerPort: 80
